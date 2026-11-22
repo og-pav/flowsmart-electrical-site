@@ -1359,7 +1359,7 @@ def page_quote():
   <div class="wrap q-grid">
     <div class="q-head">
       %%BREADCRUMBS%%
-      <p class="eyebrow eyebrow-light">Free quote &middot; No obligation</p>
+      <p class="eyebrow eyebrow-light">Free quote &middot; Free safety + smoke alarm check, jobs $400+</p>
       <h1>Tell %%OWNER%% what needs doing.<br><em>Get a straight price back.</em></h1>
       <p class="lede">No call centre, no &ldquo;from&rdquo; pricing, no pressure. A licensed electrician reads it, asks the right questions and gives you a real number.</p>
 
@@ -1367,7 +1367,8 @@ def page_quote():
 
     <div class="q-support">
       <ul class="q-chips">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><b>Answered or called back within two business hours</b></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><b>Free electrical safety check and smoke alarm compliance check on any job over $400</b></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Answered or called back within two business hours</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Fixed written quotes &mdash; the price is the price</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>REC 20672 &middot; A Class A44962 &middot; $20M insured</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Certificate of Electrical Safety on every notifiable job</li>
