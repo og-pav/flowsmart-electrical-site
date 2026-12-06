@@ -38,7 +38,7 @@ def asset_version():
     return h.hexdigest()[:8]
 
 ASSET_V = asset_version()
-SITEMAP_LASTMOD = "2026-11-16"   # bump when page content changes
+SITEMAP_LASTMOD = "2026-12-07"   # bump when page content changes
 
 # ---------------------------------------------------------------- config ---
 SITE = {
@@ -74,13 +74,15 @@ SITE = {
     "promise":     "Calls answered or returned within two business hours, seven days a week.",
     "hours_line":  "Mon–Fri 7:00am–8:00pm · Sat–Sun 8:30am–8:00pm",
 }
-DEFAULT_KEYWORDS = ("electrician Melbourne west, electrician Melton, electrician Bacchus Marsh, "
+DEFAULT_KEYWORDS = ("electrician Bacchus Marsh, electrician Melton, electrician Rowsley, electrician Maddingley, "
+    "electrician Darley, electrician Melbourne west, "
     "licensed electrician, switchboard upgrade, EV charger installation, safety switch, "
     "emergency electrician, commercial electrician, residential electrician Victoria")
 
-AREAS = ["Melton", "Bacchus Marsh", "Caroline Springs", "Sunshine", "Braybrook",
-         "Werribee", "Point Cook", "Hoppers Crossing", "Tarneit", "Truganina",
-         "Deer Park", "Ballan"]
+AREAS = ["Bacchus Marsh", "Maddingley", "Darley", "Rowsley", "Hopetoun Park", "Parwan",
+         "Ballan", "Melton", "Melton South", "Cobblebank", "Thornhill Park", "Rockbank",
+         "Caroline Springs", "Sunshine", "Braybrook", "Werribee", "Point Cook",
+         "Hoppers Crossing", "Tarneit", "Truganina", "Deer Park"]
 
 # Images. Keys used in content.py as %%IMG:key%%. If localise-assets.sh has
 # pulled a copy into assets/img/remote/, the local file is used instead.
@@ -212,24 +214,17 @@ def sticky_cta(page, depth):
   <a class="sc-quote" href="{href}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Free Quote</a>
 </div>'''
 
-AREA_PAGES = [
-    ("Melton", "areas/electrician-melton.html"),
-    ("Bacchus Marsh", "areas/electrician-bacchus-marsh.html"),
-    ("Caroline Springs", "areas/electrician-caroline-springs.html"),
-    ("Werribee", "areas/electrician-werribee.html"),
-    ("Point Cook", "areas/electrician-point-cook.html"),
-    ("Sunshine & Braybrook", "areas/electrician-sunshine-braybrook.html"),
-]
+AREA_PAGES = []   # filled from content.AREA_DATA in main(), closest suburbs first
 
 def footer(page, depth):
     p = rel_prefix(depth)
-    areas = " · ".join(f'<a href="{p}{path}">{name}</a>' for name, path in AREA_PAGES)
+    areas = " · ".join(f'<a href="{p}{path}">{name.replace(" & ", " &amp; ")}</a>' for name, path in AREA_PAGES)
     return f'''<footer class="site-footer">
   <div class="footer-inner">
     <div class="f-brand">
       {wordmark(depth, reversed_=True)}
       <p class="f-tag">For every bright start.</p>
-      <p class="f-meta"><span class="tip" data-tip="Registered Electrical Contractor — checkable on the ESV register">{SITE['rec']}</span> · <span class="tip" data-tip="Victorian A Class electrician licence">{SITE['licence']}</span><br>{SITE['insurance']} · Serving Melbourne&rsquo;s west since {SITE['founded']}</p>
+      <p class="f-meta"><span class="tip" data-tip="Registered Electrical Contractor. Check it on the Energy Safe Victoria register.">{SITE['rec']}</span> · <span class="tip" data-tip="Victorian A Class electrician licence">{SITE['licence']}</span><br>{SITE['insurance']} · Serving Melbourne&rsquo;s west since {SITE['founded']}</p>
     </div>
     <div class="f-col">
       <h3>Explore</h3>
@@ -273,6 +268,26 @@ def footer(page, depth):
 </div>'''
 
 # ---------------------------------------------------------------- schema ---
+PERSON_ID = SITE["domain"] + "/about#anthony"
+
+def person_node():
+    """Anthony as a named, credentialled person: the author of the guides and
+    the licence holder. Search engines and AI answers weigh who wrote a page."""
+    return {
+        "@type": "Person", "@id": PERSON_ID, "name": SITE["owner"],
+        "jobTitle": "Owner and licensed electrician (A Class)",
+        "worksFor": {"@id": SITE["domain"] + "/#business"},
+        "url": SITE["domain"] + "/about",
+        "sameAs": [SITE["linkedin"]],
+        "knowsAbout": ["Switchboard upgrades", "Safety switches (RCDs)", "EV charger installation",
+                       "House rewiring", "Three-phase power", "Commercial electrical maintenance"],
+        "hasCredential": [
+            {"@type": "EducationalOccupationalCredential", "name": "Victorian A Class electrician licence A44962",
+             "credentialCategory": "licence", "recognizedBy": {"@type": "Organization", "name": "Energy Safe Victoria"}},
+            {"@type": "EducationalOccupationalCredential", "name": "Registered Electrical Contractor REC 20672",
+             "credentialCategory": "licence", "recognizedBy": {"@type": "Organization", "name": "Energy Safe Victoria"}}],
+    }
+
 def business_node():
     return {
         "@type": "Electrician",
@@ -290,7 +305,10 @@ def business_node():
         "telephone": SITE["phone_tel"],
         "email": SITE["email"],
         "foundingDate": SITE["founded"],
-        "founder": {"@type": "Person", "name": SITE["owner"]},
+        "founder": {"@id": PERSON_ID},
+        "employee": {"@id": PERSON_ID},
+        "currenciesAccepted": "AUD",
+        "knowsLanguage": "en-AU",
         "slogan": "For every bright start",
         "priceRange": "$$",
         "paymentAccepted": "Credit card (tap-to-pay on site), EFTPOS, bank transfer, invoice",
@@ -298,8 +316,11 @@ def business_node():
                     "addressLocality": SITE["locality"], "addressRegion": SITE["region"],
                     "postalCode": SITE["postcode"], "addressCountry": "AU"},
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["lat"], "longitude": SITE["lng"]},
-        "areaServed": [{"@type": "City", "name": a} for a in AREAS] +
-                      [{"@type": "AdministrativeArea", "name": "Western Melbourne, VIC"}],
+        "areaServed": [{"@type": "City", "name": a + ", VIC"} for a in AREAS] +
+                      [{"@type": "AdministrativeArea", "name": "Western Melbourne, VIC"},
+                       {"@type": "AdministrativeArea", "name": "Moorabool Shire, VIC"},
+                       {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates",
+                        "latitude": SITE["lat"], "longitude": SITE["lng"]}, "geoRadius": "60000"}],
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -307,6 +328,8 @@ def business_node():
             {"@type": "OpeningHoursSpecification",
              "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:30", "closes": "20:00"}],
         "sameAs": [SITE["linkedin"]],
+        "contactPoint": {"@type": "ContactPoint", "telephone": SITE["phone_tel"], "email": SITE["email"],
+                         "contactType": "customer service", "areaServed": "AU-VIC", "availableLanguage": "en-AU"},
         "hasCredential": [SITE["rec"], SITE["licence"], "White Card 22302",
                           "ACRS Master Cabler A032422", "EWPA 355176"],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Electrical services",
@@ -351,6 +374,10 @@ def breadcrumb_html(page, depth):
 
 # ------------------------------------------------------------------ shell ---
 def render(page):
+    # Titles and descriptions may be written with HTML entities (&amp;, &rsquo;).
+    # Decode once here so the <title>, meta tags and JSON-LD each get exactly
+    # one level of escaping (before 7 Dec 2026 "&amp;" showed in search results).
+    page = dict(page, title=html.unescape(page["title"]), desc=html.unescape(page["desc"]))
     depth = page["path"].count("/")
     p = rel_prefix(depth)
     canonical = SITE["domain"] + "/" + clean_path(page["path"])
@@ -369,10 +396,16 @@ def render(page):
         "about": {"@id": SITE["domain"] + "/#business"},
         "inLanguage": "en-AU",
         "primaryImageOfPage": {"@type": "ImageObject", "url": og_img, "width": 1200, "height": 630},
+        "dateModified": page.get("modified", SITEMAP_LASTMOD),
     }
-    schema = {"@context": "https://schema.org", "@graph": [business_node(), site_node, page_node]}
+    if page.get("speakable"):
+        page_node["speakable"] = {"@type": "SpeakableSpecification", "cssSelector": page["speakable"]}
+    schema = {"@context": "https://schema.org", "@graph": [business_node(), person_node(), site_node, page_node]}
     bc = breadcrumb_schema(page, depth)
-    if bc: schema["@graph"].append(bc)
+    if bc:
+        bc["@id"] = canonical + "#breadcrumb"
+        page_node["breadcrumb"] = {"@id": bc["@id"]}
+        schema["@graph"].append(bc)
     if page.get("faqs"): schema["@graph"].append(faq_schema(page["faqs"]))
     for extra in page.get("schema_extra", []):
         schema["@graph"].append(extra)
@@ -573,7 +606,8 @@ def main():
 
     A(dict(path="index.html", landing=True,
         title="Electrician Bacchus Marsh & Melton | Flowsmart Electrical",
-        desc="Local licensed electrician for Bacchus Marsh, Melton and Melbourne's west since 2013. Switchboards, EV chargers, rewires, commercial. Free quotes: 0468 057 479.",
+        desc="Licensed electrician based in Rowsley for Bacchus Marsh, Maddingley, Darley, Melton and Melbourne's west since 2013. Switchboards, EV chargers. Call 0468 057 479.",
+        speakable=[".hero h1", ".home-areas-lede"],
         faqs=content.LANDING_FAQS,
         schema_extra=content.review_schema(),
         body=content.landing_body()))
@@ -649,27 +683,38 @@ def main():
             schema_extra=[{
                 "@type": "Article", "headline": p["h1"], "datePublished": p["date"],
                 "dateModified": p["date"],
-                "author": {"@type": "Person", "name": SITE["owner"]},
+                "author": {"@id": PERSON_ID},
                 "publisher": {"@id": SITE["domain"] + "/#business"},
                 "mainEntityOfPage": SITE["domain"] + f"/blog/{p['slug']}.html",
                 "image": SITE["domain"] + "/" + OG_IMG}],
             body=content.blog_post_body(p)))
 
-    A(dict(keywords="electrician Melton, electrician Werribee, electrician Point Cook, electrician Caroline Springs, electrician Sunshine, electrician Braybrook, electrician Bacchus Marsh", path="areas.html", crumb="Areas",
-        title="Service Areas: Electricians Across Melbourne's West | Flowsmart",
-        desc="Local electrician pages for Melton, Bacchus Marsh, Caroline Springs, Werribee, Point Cook, Sunshine and Braybrook — each written from real jobs in that suburb.",
+    global AREA_PAGES
+    AREA_PAGES = [(a["name"], f"areas/{a['slug']}.html") for a in content.AREA_DATA]
+    A(dict(keywords="electrician Bacchus Marsh, electrician Melton, electrician Rowsley, electrician Maddingley, electrician Darley, electrician Ballan, electrician Cobblebank, electrician Caroline Springs, electrician Werribee, electrician Point Cook, electrician Sunshine", path="areas.html", crumb="Areas",
+        title="Service Areas: Bacchus Marsh, Melton &amp; the West | Flowsmart",
+        desc="Local electrician pages for Bacchus Marsh, Maddingley, Darley, Rowsley, Ballan, Melton, Cobblebank, Caroline Springs, Werribee, Point Cook and Sunshine.",
+        schema_extra=[{"@type": "ItemList", "name": "Flowsmart Electrical service areas",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"Electrician {a['name']}",
+                                 "url": SITE["domain"] + f"/areas/{a['slug']}"} for i, a in enumerate(content.AREA_DATA)]}],
         body=content.page_areas_hub()))
 
     for a in content.AREA_DATA:
-        A(dict(keywords=f"electrician {a['name']}, {a['name']} electrician, licensed electrician {a['name']}, "
-                        f"switchboard upgrade {a['name']}, emergency electrician {a['name']}, EV charger {a['name']}",
+        place_names = [x for x in a.get("suburbs", []) if "estate" not in x.lower()] or [a["name"]]
+        A(dict(keywords=f"electrician {a['name']}, {a['name']} electrician, electrician near me {a['name']}, licensed electrician {a['name']}, "
+                        f"switchboard upgrade {a['name']}, emergency electrician {a['name']}, EV charger installation {a['name']}",
             path=f"areas/{a['slug']}.html", crumb=a["name"],
             crumbs=[("Areas", "areas.html")],
-            title=a["title"], desc=a["desc"],
-            schema_extra=[{"@type": "Service", "name": f"Electrician in {a['name']}",
+            title=a["title"], desc=a["desc"], speakable=[".glance-lead", ".page-hero h1"],
+            schema_extra=[{"@type": "Service", "@id": SITE["domain"] + f"/areas/{a['slug']}#service",
+                "name": f"Electrician in {a['name']}",
                 "serviceType": "Electrician", "provider": {"@id": SITE["domain"] + "/#business"},
-                "areaServed": {"@type": "City", "name": a["name"].replace(" & ", ", ").split(", ")[0],
-                               "containedInPlace": {"@type": "State", "name": "Victoria"}},
+                "description": re.sub(r"<[^>]+>", "", html.unescape(a["lede"])),
+                "areaServed": [{"@type": "Place", "name": f"{x}, VIC",
+                                "containedInPlace": {"@type": "State", "name": "Victoria"}} for x in place_names],
+                "hasOfferCatalog": {"@type": "OfferCatalog", "name": f"Electrical services in {a['name']}",
+                    "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": j}}
+                                        for j in a.get("common", [])]},
                 "url": SITE["domain"] + f"/areas/{a['slug']}"}],
             faqs=a["faqs"], body=content.area_page(a)))
 
@@ -714,13 +759,16 @@ def main():
         render(page)
 
     # robots.txt
-    (ROOT / "robots.txt").write_text(f"""User-agent: *
+    blocked = "Disallow: /thank-you\nDisallow: /thank-you.html\nDisallow: /404\nDisallow: /404.html\n"
+    ai_bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+               "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Applebot", "Applebot-Extended"]
+    named = "".join(f"User-agent: {b}\n" for b in ai_bots)
+    (ROOT / "robots.txt").write_text(f"""# Search engines and AI answer engines are welcome to read and cite this site.
+{named}Allow: /
+{blocked}
+User-agent: *
 Allow: /
-Disallow: /thank-you
-Disallow: /thank-you.html
-Disallow: /404
-Disallow: /404.html
-
+{blocked}
 Sitemap: {SITE['domain']}/sitemap.xml
 """, encoding="utf-8")
 
@@ -747,26 +795,58 @@ Sitemap: {SITE['domain']}/sitemap.xml
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls + "</urlset>\n",
         encoding="utf-8")
 
-    # llms.txt
-    (ROOT / "llms.txt").write_text(f"""# Flowsmart Electrical
+    # llms.txt — a plain-text map for AI answer engines (ChatGPT, Perplexity,
+    # Google AI Overviews, Claude). Facts first, then every page worth citing.
+    def plain(x):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(x))).strip()
+    area_lines = "\n".join(
+        f"- [Electrician {a['name']}]({SITE['domain']}/areas/{a['slug']}): {plain(a['lede'])}"
+        + (f" Distance from base: {a['drive'].lower()}." if a.get("drive") and a["drive"] != "Home base" else "")
+        for a in content.AREA_DATA)
+    blog_lines = "\n".join(f"- [{plain(b['h1'])}]({SITE['domain']}/blog/{b['slug']}): {plain(b['desc'])}"
+                           for b in content.BLOG_POSTS)
+    faq_lines = "\n".join(f"- **{plain(q)}** {plain(a)}" for q, a in content.LANDING_FAQS)
+    (ROOT / "llms.txt").write_text(f"""# {SITE['name']}
 
-> Licensed electrical contractor (REC 20672) serving Melbourne's western suburbs
-> since 2013: Melton, Bacchus Marsh, Caroline Springs, Sunshine, Werribee,
-> Point Cook, Tarneit and surrounds. Owner-operated by Anthony Vella,
-> A Class Licence A44962, $20M public liability insurance.
-> Phone {SITE['phone']} · {SITE['email']} · Hours: {SITE['hours_line']}.
-> Free quotes answered within two business hours, seven days a week.
+> Licensed electrical contractor based in {SITE['locality']}, Victoria (5 minutes from Bacchus Marsh,
+> 15 from Melton), serving Bacchus Marsh, Maddingley, Darley, Rowsley, Ballan, Melton, Cobblebank,
+> Caroline Springs, Werribee, Point Cook, Sunshine and the rest of Melbourne's west since {SITE['founded']}.
+> Owner-operated by {SITE['owner']}.
+
+## Key facts
+- Business: {SITE['legal']}, Registered Electrical Contractor {SITE['rec'].replace('REC ', '')} (Energy Safe Victoria register)
+- Owner: {SITE['owner']}, {SITE['licence']}
+- Insurance: {SITE['insurance']}
+- Base: {SITE['street']}, {SITE['locality']} {SITE['region']} {SITE['postcode']}
+- Phone: {SITE['phone']} · Email: {SITE['email']}
+- Hours: {SITE['hours_line']}
+- Response: calls answered or returned within two business hours, seven days a week
+- Quotes: free, fixed and in writing before work starts
+- Every notifiable job is closed out with a Certificate of Electrical Safety
+- Payment: tap-to-pay card on site, bank transfer or invoice
 
 ## Services
-- [Residential electrical]({SITE['domain']}/services/residential-electrician): powerpoints, rewires, lighting, smoke alarms, fault-finding
-- [Switchboard upgrades]({SITE['domain']}/services/switchboard-upgrades): board replacements with RCD safety switches, certified same day
-- [EV charger installation]({SITE['domain']}/services/ev-charger-installation): 7-22kW home chargers, capacity assessments, solar-aware setups
-- [Commercial & fitouts]({SITE['domain']}/services/commercial-electrical-fitouts): shop fitouts, factory maintenance, test & tag
+- [Residential electrical]({SITE['domain']}/services/residential-electrician): powerpoints, rewires, lighting, fans, smoke alarms, fault-finding
+- [Switchboard upgrades]({SITE['domain']}/services/switchboard-upgrades): old fuse boards replaced, safety switches (RCDs) on every circuit, certified same day
+- [EV charger installation]({SITE['domain']}/services/ev-charger-installation): 7-22kW home chargers, switchboard capacity checked first, solar-aware setups
+- [Commercial & fitouts]({SITE['domain']}/services/commercial-electrical-fitouts): shop fitouts, factory maintenance, three-phase, test and tag
 
-## Key pages
-- [Free quote / contact]({SITE['domain']}/contact)
+## Service areas
+{area_lines}
+
+## Common questions
+{faq_lines}
+
+## Guides
+{blog_lines}
+
+## Other pages
+- [Free quote]({SITE['domain']}/get-a-free-quote)
+- [Contact and directions]({SITE['domain']}/contact)
+- [About Anthony Vella]({SITE['domain']}/about)
 - [Case studies]({SITE['domain']}/case-studies): Kaisercraft warehouse, Vogue Hair Bar
-- [Guides]({SITE['domain']}/blog): switchboard costs, EV charging, safety switches, rental compliance
+- [Reviews]({SITE['domain']}/testimonials)
+- [FAQ]({SITE['domain']}/faq)
 """, encoding="utf-8")
 
     print(f"Built {len(pages)} pages + robots.txt, sitemap.xml, llms.txt")

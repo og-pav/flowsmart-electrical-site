@@ -1,3 +1,21 @@
+# Search engines and AI answer engines are welcome to read and cite this site.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you.html
+Disallow: /404
+Disallow: /404.html
+
 User-agent: *
 Allow: /
 Disallow: /thank-you

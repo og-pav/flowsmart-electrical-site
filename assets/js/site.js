@@ -134,22 +134,103 @@
   }
 
   /* ---------------------------------------------------- FAQ accordion --- */
+  /* Opens to the answer's real height, then lets it size itself (max-height:none)
+     so rotating a phone or zooming never clips the text. If the opened answer
+     ends up under the sticky call bar, it scrolls just enough to show it. */
+  function stickyBarHeight() {
+    var bar = document.querySelector(".sticky-cta");
+    if (!bar || window.getComputedStyle(bar).display === "none") return 0;
+    return bar.getBoundingClientRect().height;
+  }
+  function closePanel(panel) {
+    if (!panel) return;
+    panel.style.maxHeight = panel.scrollHeight + "px";        // from "none" to a number...
+    void panel.offsetHeight;                                   // (commit it)
+    panel.style.maxHeight = "0px";                             // ...then animate shut
+  }
+  function openPanel(panel, btn) {
+    if (!panel) return;
+    panel.style.maxHeight = panel.scrollHeight + 24 + "px";
+    var done = false;
+    function settle() {
+      if (done) return; done = true;
+      if (btn.getAttribute("aria-expanded") === "true") panel.style.maxHeight = "none";
+      var r = panel.getBoundingClientRect(), limit = window.innerHeight - stickyBarHeight() - 12;
+      if (r.bottom > limit) {
+        var by = Math.min(r.bottom - limit, r.top - 90);      // never hide the question itself
+        if (by > 0) window.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }
+    panel.addEventListener("transitionend", settle, { once: true });
+    setTimeout(settle, 500);
+  }
   document.querySelectorAll(".faq-q").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var expanded = btn.getAttribute("aria-expanded") === "true";
       var panel = document.getElementById(btn.getAttribute("aria-controls"));
       // close siblings in the same list for a tidy accordion
-      btn.closest(".faq, .wrap-narrow").querySelectorAll(".faq-q[aria-expanded='true']").forEach(function (other) {
+      var scope = btn.closest(".faq-list, .faq, .wrap-narrow") || document;
+      scope.querySelectorAll(".faq-q[aria-expanded='true']").forEach(function (other) {
         if (other !== btn) {
           other.setAttribute("aria-expanded", "false");
-          var p = document.getElementById(other.getAttribute("aria-controls"));
-          if (p) p.style.maxHeight = "0px";
+          closePanel(document.getElementById(other.getAttribute("aria-controls")));
         }
       });
       btn.setAttribute("aria-expanded", String(!expanded));
-      if (panel) panel.style.maxHeight = expanded ? "0px" : panel.scrollHeight + 24 + "px";
+      if (expanded) closePanel(panel); else openPanel(panel, btn);
     });
   });
+
+  /* ------------------------------------------------ tap-to-open tooltips --- */
+  /* Desktop keeps the CSS hover bubble. On touch screens a tap opens one bubble,
+     kept inside the screen edges, and a tap anywhere else (or a scroll) closes it. */
+  var tips = [].slice.call(document.querySelectorAll(".tip[data-tip]"));
+  if (tips.length) {
+    var pop = null, popFor = null, popY = 0;
+    var touchy = window.matchMedia("(hover: none)").matches;
+    tips.forEach(function (t) {
+      t.setAttribute("tabindex", "0");
+      t.setAttribute("role", "button");
+      t.setAttribute("aria-label", t.textContent.trim() + ": " + t.getAttribute("data-tip"));
+    });
+    var hideTip = function () {
+      if (!pop) return;
+      var old = pop; pop = null; popFor = null;
+      old.classList.remove("is-in");
+      setTimeout(function () { old.remove(); }, 220);
+    };
+    var showTip = function (t) {
+      if (popFor === t) { hideTip(); return; }
+      hideTip();
+      pop = document.createElement("div");
+      pop.className = "tip-pop"; pop.setAttribute("role", "tooltip");
+      pop.textContent = t.getAttribute("data-tip");
+      document.body.appendChild(pop);
+      popFor = t; popY = window.scrollY;
+      var r = t.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var vw = document.documentElement.clientWidth, head = 84;
+      var left = Math.max(12, Math.min(r.left + r.width / 2 - pw / 2, vw - pw - 12));
+      var side = r.top - ph - 12 > head ? "top" : "bottom";
+      var top = side === "top" ? r.top - ph - 10 : r.bottom + 10;
+      pop.style.left = left + window.scrollX + "px";
+      pop.style.top = top + window.scrollY + "px";
+      pop.style.setProperty("--arrow-x", Math.max(12, Math.min(r.left + r.width / 2 - left, pw - 12)) + "px");
+      pop.setAttribute("data-side", side);
+      requestAnimationFrame(function () { if (pop) pop.classList.add("is-in"); });
+    };
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest(".tip[data-tip]");
+      if (t && touchy) { e.preventDefault(); showTip(t); return; }
+      if (!t) hideTip();
+    });
+    document.addEventListener("keydown", function (e) {
+      var t = document.activeElement;
+      if ((e.key === "Enter" || e.key === " ") && t && t.matches && t.matches(".tip[data-tip]") && touchy) { e.preventDefault(); showTip(t); }
+      if (e.key === "Escape") hideTip();
+    });
+    window.addEventListener("scroll", function () { if (pop && Math.abs(window.scrollY - popY) > 40) hideTip(); }, { passive: true });
+    window.addEventListener("resize", hideTip);
+  }
 
   /* ------------------------------------------------- testimonial loop --- */
   var track = document.querySelector(".marquee-track");

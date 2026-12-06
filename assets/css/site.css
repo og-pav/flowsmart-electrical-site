@@ -1516,3 +1516,77 @@ body.nav-open .site-header::after{display:none}
    so eyebrow labels pass WCAG AA contrast (4.5:1) */
 .eyebrow{color:#4A7A23}
 .hero .eyebrow,.eyebrow-light,.page-hero .eyebrow,.q-hero .eyebrow,.final-cta .eyebrow{color:var(--spark)}
+
+
+/* ============================================================
+   DEC 2026: local SEO pages + phone polish
+   ============================================================ */
+/* Quick answer card at the top of every area page. It sits in normal flow
+   under the hero (no negative margins), so nothing can overlap it. */
+.area-glance{padding:clamp(2rem,4vw,3.5rem) 0 0}
+.glance-card{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1.2rem,3vw,2.5rem);
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh-1);
+  padding:clamp(1.2rem,3vw,2.2rem)}
+.glance-answer .eyebrow{margin:0 0 .6rem}
+.glance-lead{margin:0; font-size:1.06rem; line-height:1.6; color:var(--body-c)}
+.glance-lead b{color:var(--ink)}
+.glance-call{display:inline-flex; align-items:center; gap:.5rem; margin-top:1.1rem; min-height:48px;
+  padding:.7rem 1.3rem; border-radius:100px; background:var(--ink); color:#fff; text-decoration:none;
+  font-family:var(--f-head); font-weight:700}
+.glance-call svg{width:18px; height:18px; fill:var(--volt); flex:none}
+.glance-facts{margin:0; display:grid; gap:0; align-content:start}
+.glance-facts > div{display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:.8rem; padding:.7rem 0; border-top:1px solid var(--line)}
+.glance-facts > div:first-child{border-top:0; padding-top:0}
+.glance-facts dt{font-family:var(--f-head); font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#4A7A23; padding-top:.15rem}
+.glance-facts dd{margin:0; font-size:.95rem; color:var(--body-c); overflow-wrap:anywhere}
+@media (max-width:900px){
+  .glance-card{grid-template-columns:1fr}
+  .glance-call{display:flex; justify-content:center; width:100%}
+}
+@media (max-width:420px){
+  .glance-facts > div{grid-template-columns:1fr; gap:.15rem}
+}
+
+/* Nearby areas: real links, big enough to tap */
+.area-nearby{padding:var(--sec-pad) 0 0}
+.area-nearby .chips{margin-top:1.2rem}
+.chip-link{text-decoration:none; color:var(--ink); min-height:44px; display:inline-flex; align-items:center;
+  transition:border-color .2s ease, background .2s ease}
+.chip-link:hover,.chip-link:focus-visible{border-color:var(--volt); background:#F3F8EC}
+
+/* Home page area cards: 11 suburbs. On phones, compact rows instead of tall cards. */
+@media (max-width:560px){
+  .area-links{gap:.6rem}
+  .area-links a{padding:.85rem 1rem; gap:.15rem}
+  .area-links b{font-size:1rem}
+  .area-links span{font-size:.84rem}
+}
+
+/* Tooltips on touch screens: the hover bubble is replaced by one tap-to-open
+   bubble (site.js) that is positioned to stay inside the screen. */
+@media (hover:none){
+  .tip::after,.tip::before{display:none}
+}
+.tip-pop{position:absolute; z-index:95; max-width:min(280px, calc(100vw - 24px));
+  background:var(--ink); color:#E7EDE3; font-size:.86rem; line-height:1.45; font-family:var(--f-body);
+  padding:.7rem .9rem; border-radius:var(--r-sm); text-align:left;
+  box-shadow:0 0 0 1px rgba(134,192,73,.55), var(--sh-2);
+  opacity:0; transform:translateY(4px); transition:opacity .2s ease, transform .2s ease; pointer-events:none}
+.tip-pop.is-in{opacity:1; transform:none}
+.tip-pop::after{content:""; position:absolute; left:var(--arrow-x,50%); transform:translateX(-50%);
+  border:6px solid transparent}
+.tip-pop[data-side="top"]::after{top:100%; border-top-color:var(--ink)}
+.tip-pop[data-side="bottom"]::after{bottom:100%; border-bottom-color:var(--ink)}
+
+/* Phones: the sticky call/quote bar owns the bottom edge. Keep the cookie
+   toast above it, and stop in-page jumps landing text underneath it. */
+@media (max-width:900px){
+  html{scroll-padding-bottom:calc(var(--sticky-h) + 2rem + env(safe-area-inset-bottom))}
+  .cookie-toast{bottom:calc(var(--sticky-h) + 1.6rem + env(safe-area-inset-bottom))}
+  /* long FAQ questions: keep the chevron from being squeezed */
+  .faq-q{gap:.8rem}
+  .faq-q .chev{flex:none}
+  /* long words and links in body copy never push the page sideways */
+  main p, main li, main dd, main h1, main h2, main h3{overflow-wrap:break-word}
+}
+.cookie-toast{white-space:nowrap; max-width:calc(100vw - 24px)}

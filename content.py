@@ -33,8 +33,9 @@ def marquee_cards():
     return cards
 
 def suburb_ticker():
-    subs = ["Melton", "Bacchus Marsh", "Caroline Springs", "Sunshine", "Braybrook", "Werribee",
-            "Point Cook", "Hoppers Crossing", "Tarneit", "Truganina", "Deer Park", "Ballan"]
+    subs = ["Bacchus Marsh", "Melton", "Rowsley", "Maddingley", "Darley", "Ballan", "Cobblebank",
+            "Thornhill Park", "Caroline Springs", "Sunshine", "Braybrook", "Werribee", "Point Cook",
+            "Hoppers Crossing", "Tarneit", "Deer Park"]
     bolt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>'
     one = "".join(f'<span class="tk-item">{bolt}{x}</span>' for x in subs)
     # second copy is purely visual (seamless loop) — hide it from assistive tech
@@ -43,7 +44,7 @@ def suburb_ticker():
 # ------------------------------------------------------------------ landing --
 LANDING_FAQS = [
     ("Which suburbs do you cover?",
-     "Anthony is based just outside Bacchus Marsh and works across Melbourne&rsquo;s west: Melton, Caroline Springs, Sunshine, Braybrook, Werribee, Point Cook, Hoppers Crossing, Tarneit, Ballan and everywhere between. If you&rsquo;re nearby but not on that list, <a href='contact.html'>ask</a> — the answer is usually yes."),
+     "Anthony is based in Rowsley, just outside Bacchus Marsh, and works across Melbourne&rsquo;s west: Bacchus Marsh, Maddingley, Darley, Ballan, Melton, Cobblebank, Caroline Springs, Sunshine, Braybrook, Werribee, Point Cook, Tarneit and everywhere between. <a href='areas.html'>See every service area</a>. If you&rsquo;re nearby but not on that list, <a href='contact.html'>ask</a> — the answer is usually yes."),
     ("How fast will you get back to me?",
      "Within two business hours, seven days a week. If the call lands while Anthony is up a ladder, you&rsquo;ll get a call back the moment he&rsquo;s down — not Thursday week."),
     ("Do you charge a call-out fee?",
@@ -155,7 +156,7 @@ def landing_body():
       <ul class="trust-row" data-hero aria-label="Why Flowsmart">
         <li><span class="tr-val stars" aria-label="Five stars">★★★★★</span><span class="tr-lab">20+ Google reviews</span></li>
         <li><span class="tr-val">13 yrs</span><span class="tr-lab">On the tools since 2013</span></li>
-        <li><span class="tr-val"><span class="tip" data-tip="Registered Electrical Contractor 20672 — checkable on the Energy Safe Victoria register">REC 20672</span></span><span class="tr-lab">Licensed contractor</span></li>
+        <li><span class="tr-val"><span class="tip" data-tip="Registered Electrical Contractor 20672. Check it on the Energy Safe Victoria register.">REC 20672</span></span><span class="tr-lab">Licensed contractor</span></li>
         <li><span class="tr-val">$20M</span><span class="tr-lab">Public liability</span></li>
       </ul>
     </div>
@@ -271,7 +272,7 @@ def landing_body():
         <span class="step-num" aria-hidden="true">03</span>
         <svg class="step-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
         <h3>Done &amp; certified</h3>
-        <p>On time, floors covered, every circuit tested. You get a <span class="tip" data-tip="Certificate of Electrical Safety — the legal record that the work meets Australian standards">COES certificate</span>, a tidy site, and tap-to-pay on the spot if you want it squared away.</p>
+        <p>On time, floors covered, every circuit tested. You get a <span class="tip" data-tip="Certificate of Electrical Safety: the legal record that the work meets Australian standards">COES certificate</span>, a tidy site, and tap-to-pay on the spot if you want it squared away.</p>
       </article>
     </div>
     <div class="center rv"><a class="btn btn-volt btn-lg" href="#quote">Start with a Free Quote</a></div>
@@ -377,14 +378,8 @@ def landing_body():
       </div>
       <a class="text-link rv" href="areas.html">All service areas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <p class="home-areas-lede rv">Based at Rowsley, five minutes from Bacchus Marsh and fifteen from Melton, so the van is close when something trips. Pick your suburb for local jobs, prices and answers.</p>
-    <div class="area-links rv">
-      <a href="areas/electrician-bacchus-marsh.html"><b>Electrician Bacchus Marsh</b><span>Darley, Maddingley, Hopetoun Park, Ballan</span></a>
-      <a href="areas/electrician-melton.html"><b>Electrician Melton</b><span>Melton South, Kurunjang, Cobblebank, Thornhill Park</span></a>
-      <a href="areas/electrician-caroline-springs.html"><b>Electrician Caroline Springs</b><span>Burnside, Taylors Hill, Hillside, Deer Park</span></a>
-      <a href="areas/electrician-point-cook.html"><b>Electrician Point Cook</b><span>Williams Landing, Altona Meadows, Seabrook</span></a>
-      <a href="areas/electrician-werribee.html"><b>Electrician Werribee</b><span>Hoppers Crossing, Tarneit, Wyndham Vale</span></a>
-      <a href="areas/electrician-sunshine-braybrook.html"><b>Electrician Sunshine &amp; Braybrook</b><span>Albion, Ardeer, Maidstone</span></a>
+    <p class="home-areas-lede rv">Flowsmart is based in Rowsley: about five minutes from Maddingley and Bacchus Marsh, ten from Darley and fifteen from Melton, so the van is close when something trips. Pick your suburb for local jobs and answers.</p>
+    <div class="area-links rv">{home_area_cards()}
     </div>
   </div>
 </section>
@@ -552,7 +547,7 @@ RES_FAQS = [
     ("Do I get a certificate for the work?",
      "Every job that requires one gets a Certificate of Electrical Safety (COES). Keep it — it matters for insurance and when you sell."),
     ("Which areas do you cover for home jobs?",
-     "Melton, Bacchus Marsh, Caroline Springs, Sunshine, Werribee, Point Cook, Hoppers Crossing, Tarneit, Ballan and the suburbs between. Based just west of Bacchus Marsh, so the western suburbs are the home patch."),
+     "Bacchus Marsh, Maddingley, Darley, Rowsley, Ballan, Melton, Cobblebank, Caroline Springs, Sunshine, Werribee, Point Cook, Tarneit and the suburbs between. Based in Rowsley, just outside Bacchus Marsh, so the western suburbs are the home patch."),
 ]
 def page_residential():
     return svc_body(
@@ -598,7 +593,7 @@ def page_switchboards():
         "Replace the old fuse board before it fails you. Modern boards, safety switches on every circuit, tested and certified the same day.",
         "The upgrade that protects everything else",
         '''<p>Everything electrical in your home passes through one grey box. If that box is thirty years old, running ceramic fuses with no safety switches, then every other job — the new oven, the EV charger, the extra powerpoints — is building on a weak foundation.</p>
-<p>A Flowsmart upgrade replaces the lot: modern circuit breakers, <span class="tip" data-tip="Residual Current Devices — safety switches that cut power in under 30 milliseconds when current leaks">RCD protection</span> on every circuit, clear labelling, and surge protection where it earns its keep. Underground mains and metering upgrades are handled in the same visit where needed.</p>
+<p>A Flowsmart upgrade replaces the lot: modern circuit breakers, <span class="tip" data-tip="Residual Current Devices: safety switches that cut power in under 30 milliseconds when current leaks">RCD protection</span> on every circuit, clear labelling, and surge protection where it earns its keep. Underground mains and metering upgrades are handled in the same visit where needed.</p>
 <p>Every board is load-tested circuit by circuit before handover, and you get the Certificate of Electrical Safety on the spot.</p>''',
         ["Full board replacement &amp; relabelling", "Safety switches (RCDs) on every circuit",
          "Surge protection", "Underground mains &amp; consumer mains",
@@ -722,7 +717,7 @@ def page_about():
       <p>The work spans both worlds. Weekdays might mean a switchboard in Melton in the morning and factory maintenance in Braybrook after lunch; the client list runs from single-room rewires to the Kaisercraft warehouse fitout and school maintenance contracts. That range is the point — commercial discipline on residential jobs, residential care on commercial ones.</p>
       <h2>Licences &amp; cover</h2>
       <ul class="ticks">
-        <li><span class="tip" data-tip="Registered Electrical Contractor — verify on the Energy Safe Victoria register">Registered Electrical Contractor — REC 20672</span></li>
+        <li><span class="tip" data-tip="Check it on the Energy Safe Victoria register">Registered Electrical Contractor: REC 20672</span></li>
         <li>A Class Electrical Licence A44962</li>
         <li>ACRS Master Cabler A032422 · EWPA 355176 · White Card 22302</li>
         <li>Refrigeration Handling Licence L126432</li>
@@ -969,7 +964,7 @@ def page_contact():
  ("What happens after I submit the form?", "It lands directly with %%OWNER%% — not a call centre. You&rsquo;ll hear back within two business hours with either a price or the two or three questions needed to give you one."),
  ("Can I just text a photo of the problem?", "Absolutely — a photo of the board or the fault often answers half the quoting questions. Text it to %%PHONE%% with your suburb."),
  ("Do you quote over the phone?", "Small, well-defined jobs, yes. Anything structural — switchboards, rewires, fitouts — gets an on-site look so the written price actually holds."),
- ("How far will you travel?", "The core patch is Melbourne&rsquo;s west: Melton, Bacchus Marsh, Caroline Springs, Sunshine, Werribee, Point Cook, Tarneit, Ballan. Further afield for commercial contracts — ask."),
+ ("How far will you travel?", "The core patch is Melbourne&rsquo;s west: Bacchus Marsh, Maddingley, Darley, Rowsley, Ballan, Melton, Cobblebank, Caroline Springs, Sunshine, Werribee, Point Cook and Tarneit. Further afield for commercial contracts, so ask. <a href='areas.html'>See every service area</a>."),
  ("Is the quote really free?", "Yes, including on-site quotes for larger jobs. You&rsquo;re paying for electrical work, not for finding out what it costs."),
 ])}'''
 
@@ -1063,6 +1058,7 @@ AREA_DATA = [
         lede="From 1970s brick veneers in Melton South to brand-new builds in Thornhill Park and Weir Views — Flowsmart has wired, fixed and certified homes across Melton for over a decade.",
         body='''<p>Melton is really two electrical jobs wearing one postcode. The established streets — Melton South, Kurunjang, parts of Melton West — carry housing stock from the 70s and 80s, which means original switchboards with ceramic fuses, circuits sized for one TV and a kettle, and safety switches that simply don&rsquo;t exist. It&rsquo;s the single suburb where Flowsmart replaces the most boards, and the <a href="../blog/switchboard-upgrade-cost-melbourne.html">upgrade cost guide</a> was written largely off Melton jobs.</p>
 <p>Then there&rsquo;s the growth corridor: Thornhill Park, Weir Views, Harkness, Cobblebank. New homes, but builders wire to minimum spec — so the common calls are extra powerpoints where the plan put none, EV charger circuits the garage was never provisioned for, and shed power for the block that finally got its shed.</p>
+<p>East toward Rockbank, the newest estates have <a href="electrician-cobblebank-thornhill-park.html">their own page for Cobblebank and Thornhill Park</a>.</p>
 <p>Anthony has held a school maintenance contract in Melton for years, so the van is in the suburb most weeks — which is what makes the <a href="../contact.html">two-hour response promise</a> easy to keep here.</p>''',
         faqs=[
             ("Do you charge extra to come to Melton?", "No. Melton is core patch — Anthony is based fifteen minutes away at Rowsley and is in the suburb most weeks on contract work. Standard rates, free quotes."),
@@ -1079,6 +1075,7 @@ AREA_DATA = [
         lede="Flowsmart is based at Rowsley, five minutes up the road — which makes Anthony about the closest licensed sparky Bacchus Marsh has.",
         body='''<p>Bacchus Marsh electrical work has a character of its own. The town centre and Darley carry genuinely old housing — weatherboards and period brick where a &ldquo;quick powerpoint&rdquo; can reveal cloth-insulated wiring that should have retired decades ago. Anthony quotes these jobs on-site, honestly: sometimes it&rsquo;s a simple add, sometimes the right answer is staged rewiring, and you&rsquo;ll know which before any work starts.</p>
 <p>Out past the town grid it turns semi-rural — acreage on Gisborne Road, hobby farms toward Balliang, properties running pumps, sheds and machinery. That&rsquo;s three-phase territory: shed sub-boards, long underground runs, and power that has to survive a working property, not just a lounge room.</p>
+<p>South of the river, <a href="electrician-maddingley.html">Maddingley</a> and the Stonehill estate are newer and mostly about add-ons, while <a href="electrician-darley.html">Darley</a>, north of the freeway, mixes 1970s homes with brand-new estates. Each has its own page.</p>
 <p>Being five minutes away matters most when something actually breaks. If half the house drops out on a Sunday morning, you&rsquo;re not waiting for someone to cross the West Gate — <a href="tel:%%TEL%%">call</a>, and it&rsquo;s a short drive.</p>''',
         faqs=[
             ("How fast can you get to Bacchus Marsh?", "Fastest of anywhere — the Flowsmart base at Rowsley is about five minutes from the town centre. Same-day is normal for urgent faults."),
@@ -1153,6 +1150,187 @@ AREA_DATA = [
         ]),
 ]
 
+# 7 Dec 2026: local pages for the suburbs closest to the Rowsley base. Copy is
+# about the area's housing and the work it needs, never invented jobs or reviews.
+AREA_DATA += [
+    dict(img="%%IMG:j_van%%", img_alt="Anthony from Flowsmart Electrical beside the Flowsmart van, which is based in Rowsley", slug="electrician-rowsley", name="Rowsley",
+        suburbs=['Rowsley', 'Parwan', 'Glenmore', 'Balliang', 'Balliang East', 'Ingliston', 'Maddingley', 'Hopetoun Park', 'Bacchus Marsh', 'Myrniong'],
+        title="Electrician Rowsley – Based Locally, Licensed | Flowsmart",
+        desc="Flowsmart Electrical is based in Rowsley. Licensed electrician for Rowsley, Parwan, Glenmore and Balliang: shed and pump power, switchboards. Call 0468 057 479.",
+        h1="Electrician in Rowsley, from just down the road",
+        lede="Flowsmart Electrical is based in Rowsley. For properties in Rowsley, Parwan and Glenmore the van is minutes away, not an hour down the freeway.",
+        body='''<p>Rowsley is rural. It sits about six kilometres south-west of Bacchus Marsh along the Parwan Creek valley, and most properties are acreage or lifestyle blocks rather than suburban lots. That shapes the electrical work: long cable runs to sheds and outbuildings, pumps for tanks and bores, sub-boards, and supply that has to handle machinery as well as a household.</p>
+<p>The most common mistake on rural runs is cable sized for the load but not the distance. Over a long underground run the voltage drops, motors struggle and breakers trip for no obvious reason. Anthony sizes every run for both, so the pump at the far end gets the same power as the kitchen.</p>
+<p>Older farmhouses in the area can still have original wiring and switchboards with no safety switches, and acreage owners often want a <b>generator inlet</b> so the essentials keep running in a blackout. It has to be installed with a proper changeover switch so it can never feed power back into the network. Both are routine jobs, quoted in writing first.</p>''',
+        drive="Home base", common=["Shed and outbuilding power", "Bore and tank pump circuits", "Generator inlets", "Switchboard upgrades", "EV chargers"],
+        nearby=["electrician-maddingley", "electrician-bacchus-marsh", "electrician-darley", "electrician-ballan"],
+        blurb="The Flowsmart base. Acreage, sheds, pumps and generator inlets, minutes from the van.",
+        card="Parwan, Glenmore, Balliang",
+        faqs=[
+            ("Are you really based in Rowsley?", "Yes. The Flowsmart Electrical base is in Rowsley, which makes Rowsley, Parwan, Glenmore and Balliang the closest jobs on the run. Quotes are free and standard rates apply."),
+            ("Can you run power to a shed or a bore pump?", "Yes. Underground runs to sheds, workshops, tanks and bore pumps are everyday work here. The cable is sized for the distance as well as the load, and each outbuilding gets its own protected sub-board where it makes sense."),
+            ("Can you install a generator inlet for blackouts?", "Yes. A generator inlet lets you plug a portable generator into the house and run the circuits you choose. It is installed with a changeover switch so it can never back-feed the network, and it is certified like any other job."),
+            ("Do you do three-phase power on rural properties?", "Yes: three-phase sub-boards, machinery circuits and supply upgrades. Where the supply itself needs upgrading, Anthony arranges the paperwork with the network distributor as part of the job."),
+            ("Which areas near Rowsley do you cover?", "All of them: Parwan, Glenmore, Balliang, Ingliston, Maddingley, Bacchus Marsh, Hopetoun Park and Myrniong, plus everything out to Melton and Ballan."),
+        ]),
+    dict(img="%%IMG:j_kitchen_led%%", img_alt="Kitchen with LED strip lighting under the cabinets, wired by Flowsmart Electrical", slug="electrician-maddingley", name="Maddingley",
+        suburbs=['Maddingley', 'Stonehill estate', 'Bacchus Marsh', 'Darley', 'Hopetoun Park', 'Parwan', 'Rowsley', 'Pentland Hills'],
+        title="Electrician Maddingley – Fast, Local &amp; Licensed | Flowsmart",
+        desc="Electrician for Maddingley, Stonehill and south Bacchus Marsh, five minutes from our Rowsley base. Switchboards, EV chargers, fans, lights. Call 0468 057 479.",
+        h1="Maddingley electrician, about five minutes away",
+        lede="Maddingley sits between the Flowsmart base at Rowsley and the Bacchus Marsh town centre, which makes it one of the quickest call-outs on the run.",
+        body='''<p>Maddingley is the part of Bacchus Marsh south of the Werribee River, around the railway station and Maddingley Park. It has two very different kinds of housing, and they need different things from an electrician.</p>
+<p>The established streets near the station hold homes built over many decades. Some have been updated; others still run original switchboards with ceramic fuses and no safety switches. For these, the usual work is a <a href="../services/switchboard-upgrades.html">switchboard upgrade</a>, safety switches on every circuit, extra powerpoints and smoke alarms that meet today&rsquo;s rules.</p>
+<p>Up the hill, Stonehill and the newer estates are among the fastest-growing parts of Bacchus Marsh. The homes are modern but wired to builder spec, so the calls are for what the plans left out: powerpoints where the furniture actually goes, ceiling fans, outdoor and alfresco power, and <a href="../services/ev-charger-installation.html">EV charger circuits</a> for garages that were never set up for one.</p>''',
+        drive="About 5 minutes", common=["Switchboard upgrades", "Extra powerpoints", "Ceiling fans and downlights", "EV chargers", "Rental safety checks"],
+        nearby=["electrician-bacchus-marsh", "electrician-rowsley", "electrician-darley", "electrician-melton"],
+        blurb="South of the river: original boards near the station, builder-spec homes in Stonehill.",
+        card="Stonehill, south Bacchus Marsh",
+        faqs=[
+            ("How quickly can you get to Maddingley?", "Maddingley is about five minutes from the Rowsley base, so same-day is normal for urgent faults. Calls are answered or returned within two business hours, seven days a week."),
+            ("Do you work in Stonehill and the newer estates?", "Yes. Extra powerpoints, ceiling fans, LED downlights, alfresco power and EV charger circuits are the common jobs. Anthony checks the switchboard has room before quoting."),
+            ("My safety switch trips when it rains. What is wrong?", "Usually moisture getting into an outdoor powerpoint, light or garden circuit. It is found by testing each circuit in turn, not by guessing, and the fix is normally small once the fault is located."),
+            ("Do you do rental electrical safety checks in Maddingley?", "Yes. Victorian rental rules require an electrical safety check every two years. Flowsmart books it with the tenant, sends the report to you or your agent and notes when the next one is due."),
+            ("Do you cover the rest of Bacchus Marsh?", "Yes: Bacchus Marsh, Darley, Hopetoun Park, Parwan, Rowsley and Pentland Hills are all the same short run."),
+        ]),
+    dict(img="%%IMG:j_kitchen_pendant%%", img_alt="Kitchen with a linear pendant light and LED downlights installed by Flowsmart Electrical", slug="electrician-darley", name="Darley",
+        suburbs=['Darley', 'Pentland Hills', 'Coimadai', 'Merrimu', 'Long Forest', 'Lerderderg', 'Myrniong', 'Bacchus Marsh'],
+        title="Electrician Darley – North Bacchus Marsh | Flowsmart",
+        desc="Licensed electrician for Darley, Pentland Hills and Coimadai, ten minutes from our Rowsley base. Switchboards, rewires, EV chargers, lighting. Call 0468 057 479.",
+        h1="Your electrician in Darley",
+        lede="Darley is the biggest suburb in the Bacchus Marsh area, with housing from the 1970s right through to estates still being built.",
+        body='''<p>Darley sits north of the Western Freeway along the Lerderderg River. It was the area&rsquo;s first settlement and has grown estate by estate, so one street can hold a home with its original switchboard and another finished last year.</p>
+<p>In the older parts of Darley the common jobs are the ones that come with age: a <a href="../services/switchboard-upgrades.html">switchboard upgrade</a> to add safety switches, extra circuits for kitchens that now run far more appliances, outdated lights replaced with LEDs, and smoke alarms brought up to standard.</p>
+<p>In the newer estates it is add-ons: powerpoints, ceiling fans, alfresco power and EV charger circuits. On the semi-rural edges toward Coimadai and Merrimu it is sheds, pumps and long cable runs, the same work as acreage anywhere else in the shire.</p>''',
+        drive="About 10 minutes", common=["Switchboard upgrades", "LED lighting and fans", "Kitchen circuits", "EV chargers", "Shed power"],
+        nearby=["electrician-bacchus-marsh", "electrician-maddingley", "electrician-rowsley", "electrician-ballan"],
+        blurb="North of the freeway: 1970s homes due for board upgrades, new estates wanting add-ons.",
+        card="Pentland Hills, Coimadai, Merrimu",
+        faqs=[
+            ("How far are you from Darley?", "About ten minutes from the Rowsley base. Calls are answered or returned within two business hours, seven days a week, and urgent faults are usually seen the same day."),
+            ("Is my older Darley home due for a switchboard upgrade?", "If the board has ceramic fuses, no safety switches, or breakers that trip often, it is worth an inspection. The quote is free, and you will know exactly what is needed before any work starts."),
+            ("Can you put an EV charger in a new Darley build?", "Yes. New homes usually have room on the board, but the supply capacity still needs checking. Anthony does that as part of the free quote and recommends a charger that suits your car and tariff."),
+            ("Do you install ceiling fans and LED downlights?", "All the time. Old halogen or early LED fittings are swapped for modern LEDs, and fans are fitted with proper bracing and wall controls. Priced per house, not per fitting."),
+            ("Which areas around Darley do you cover?", "Darley, Pentland Hills, Coimadai, Merrimu, Long Forest, Lerderderg and Myrniong, plus the rest of Bacchus Marsh."),
+        ]),
+    dict(img="%%IMG:j_roughin%%", img_alt="A Flowsmart electrician running new wiring through a wall frame during a renovation", slug="electrician-ballan", name="Ballan",
+        suburbs=['Ballan', 'Gordon', 'Myrniong', 'Mount Egerton', 'Greendale', 'Bungaree', 'Wallace', 'Ingliston'],
+        title="Electrician Ballan – Local, Licensed &amp; Insured | Flowsmart",
+        desc="Licensed electrician for Ballan, Gordon and Myrniong, about 20 minutes from our Rowsley base. Rewires, switchboards, heating circuits. Call 0468 057 479.",
+        h1="Electrician in Ballan and the Moorabool highlands",
+        lede="Ballan is the shire&rsquo;s second town, and waiting for an electrician from Melbourne can take days. Flowsmart comes from Rowsley, about twenty minutes away.",
+        body='''<p>Ballan mixes an old township with new growth. The streets around Inglis Street carry period homes and weatherboards, some with original wiring behind the plaster, while new estates are going in on the edges of town. Out of town it is farms and lifestyle properties toward Gordon, Myrniong and Mount Egerton.</p>
+<p>Winters up here are colder than in Melbourne, and heating is where older wiring shows its limits. Reverse-cycle split systems and heat pumps each need a dedicated circuit, and an old board often has no room for them. Anthony checks the board and the supply first, then quotes the circuit and any upgrade needed in writing.</p>
+<p>For older homes, a <a href="../services/residential-electrician.html">rewire</a> can be staged room by room so you are never living in a worksite. For farms and acreage it is sheds, pumps and machinery circuits, sized for the distance as well as the load.</p>''',
+        drive="About 20 minutes", common=["Heating and split system circuits", "Rewires", "Switchboard upgrades", "Shed and farm power", "Smoke alarms"],
+        nearby=["electrician-bacchus-marsh", "electrician-rowsley", "electrician-darley", "electrician-maddingley"],
+        blurb="Period homes, new estates and cold winters: heating circuits, rewires and farm power.",
+        card="Gordon, Myrniong, Mount Egerton",
+        faqs=[
+            ("Do you charge extra to come to Ballan?", "Ballan is part of the regular run, about twenty minutes from the Rowsley base. Quotes are free, and any call-out fee for small repairs is confirmed with you on the phone before anyone drives."),
+            ("Can you add a circuit for a split system or heat pump?", "Yes. Each one needs its own circuit and protection. Anthony checks the switchboard and supply first, so the heating never fights the oven on a cold night."),
+            ("Can you rewire an older Ballan home?", "Yes. Rewires are quoted room by room in writing and can be staged, so the house stays liveable. Every rewire is closed out with a Certificate of Electrical Safety."),
+            ("Do you do shed and farm power around Gordon and Myrniong?", "Yes: underground runs, sub-boards, pump circuits and three-phase for machinery, all protected with safety switches."),
+            ("Which areas around Ballan do you cover?", "Ballan, Gordon, Myrniong, Mount Egerton, Greendale, Bungaree, Wallace and Ingliston, and everything back toward Bacchus Marsh."),
+        ]),
+    dict(img="%%IMG:j_kitchen_pendant%%", img_alt="Kitchen with a pendant light and LED downlights, wired by Flowsmart Electrical", slug="electrician-cobblebank-thornhill-park", name="Cobblebank & Thornhill Park",
+        suburbs=['Cobblebank', 'Thornhill Park', 'Strathtulloh', 'Weir Views', 'Rockbank', 'Aintree', 'Bonnie Brook', 'Deanside', 'Melton South'],
+        title="Electrician Cobblebank &amp; Thornhill Park | Flowsmart",
+        desc="Electrician for Cobblebank, Thornhill Park, Strathtulloh, Weir Views and Rockbank. New-home add-ons, EV chargers, fans and alfresco power. Free quotes: 0468 057 479.",
+        h1="Electrician for Cobblebank, Thornhill Park and the new estates",
+        lede="Melton&rsquo;s eastern growth corridor is full of homes only a few years old that already need more than the builder gave them.",
+        body='''<p>The corridor between Melton and Rockbank has grown around Cobblebank station, which opened in 2019. Estates such as Thornhill Park, Strathtulloh and Weir Views have added thousands of homes, most of them for families.</p>
+<p>Because the homes are new, the switchboards are modern and already have safety switches. The work here is about adding what the plans left out: powerpoints where the furniture actually goes, ceiling fans and downlights, outdoor and alfresco power, data points for a home office, and <a href="../services/ev-charger-installation.html">EV charger circuits</a> in garages that were never set up for one.</p>
+<p>One tip if your home is still under the builder&rsquo;s warranty: report any fault in the original wiring to the builder first. New work added by a licensed electrician is normal and comes with its own Certificate of Electrical Safety.</p>''',
+        drive="About 20 minutes", common=["Extra powerpoints", "Ceiling fans and downlights", "Alfresco power", "EV chargers", "Data points"],
+        nearby=["electrician-melton", "electrician-caroline-springs", "electrician-bacchus-marsh", "electrician-maddingley"],
+        blurb="Melton&rsquo;s growth corridor: new homes that need the powerpoints, fans and EV circuits the builder skipped.",
+        card="Strathtulloh, Weir Views, Rockbank",
+        faqs=[
+            ("Will adding powerpoints affect my builder&rsquo;s warranty?", "New work by a licensed electrician is normal and is certified on its own. Report any fault in the builder&rsquo;s original wiring to the builder first, while the warranty is current."),
+            ("Can my new home take an EV charger?", "Usually yes. New boards have room, but the supply capacity still needs checking. Anthony does that as part of the free quote, so you know before you buy a charger."),
+            ("Do you install alfresco power and ceiling fans?", "Yes: weatherproof outdoor powerpoints, alfresco and garden lighting, and ceiling fans with proper bracing, all protected by safety switches."),
+            ("How quickly can you get to Cobblebank?", "Cobblebank and Thornhill Park are about twenty minutes from the Rowsley base. Calls are answered or returned within two business hours, seven days a week."),
+            ("Which estates and suburbs do you cover?", "Cobblebank, Thornhill Park, Strathtulloh, Weir Views, Rockbank, Aintree, Bonnie Brook, Deanside and Melton South."),
+        ]),
+]
+
+# Extra local detail for the original six pages (same fields as above).
+_AREA_MORE = {
+    "electrician-melton": dict(drive="About 15 minutes", common=["Switchboard upgrades", "Safety switches", "Extra powerpoints", "EV chargers", "School and commercial maintenance"],
+        nearby=["electrician-cobblebank-thornhill-park", "electrician-bacchus-marsh", "electrician-caroline-springs", "electrician-maddingley"],
+        card="Melton South, Kurunjang, Brookfield, Harkness"),
+    "electrician-bacchus-marsh": dict(drive="About 5 minutes", common=["Rewires for older homes", "Switchboard upgrades", "Shed and acreage power", "EV chargers", "Urgent faults"],
+        nearby=["electrician-maddingley", "electrician-darley", "electrician-rowsley", "electrician-ballan"],
+        card="Town centre, Hopetoun Park, Underbank"),
+    "electrician-caroline-springs": dict(drive="About 20 to 25 minutes", common=["EV chargers", "Dedicated appliance circuits", "Lighting upgrades", "Ceiling fans", "Extra powerpoints"],
+        nearby=["electrician-cobblebank-thornhill-park", "electrician-melton", "electrician-sunshine-braybrook", "electrician-point-cook"],
+        card="Burnside, Taylors Hill, Hillside, Deer Park"),
+    "electrician-werribee": dict(drive=None, common=["Rental safety checks", "Switchboard upgrades", "Fault-finding", "Commercial maintenance"],
+        nearby=["electrician-point-cook", "electrician-sunshine-braybrook", "electrician-caroline-springs", "electrician-melton"],
+        card="Hoppers Crossing, Tarneit, Wyndham Vale"),
+    "electrician-point-cook": dict(drive=None, common=["EV chargers", "Solar-aware charging", "Alfresco power", "Home office circuits"],
+        nearby=["electrician-werribee", "electrician-sunshine-braybrook", "electrician-caroline-springs", "electrician-melton"],
+        card="Williams Landing, Altona Meadows, Seabrook"),
+    "electrician-sunshine-braybrook": dict(drive=None, common=["Rewires", "Switchboard upgrades", "Pre-purchase inspections", "Factory maintenance"],
+        nearby=["electrician-caroline-springs", "electrician-werribee", "electrician-point-cook", "electrician-melton"],
+        card="Albion, Ardeer, Maidstone"),
+}
+for _a in AREA_DATA:
+    _a.update({k: v for k, v in _AREA_MORE.get(_a["slug"], {}).items() if k not in _a})
+
+# Order used by the areas hub, the home page cards and the footer: closest first.
+_ORDER = ["electrician-bacchus-marsh", "electrician-melton", "electrician-rowsley", "electrician-maddingley",
+          "electrician-darley", "electrician-ballan", "electrician-cobblebank-thornhill-park",
+          "electrician-caroline-springs", "electrician-werribee", "electrician-point-cook",
+          "electrician-sunshine-braybrook"]
+AREA_DATA.sort(key=lambda a: _ORDER.index(a["slug"]))
+AREA_BY_SLUG = {a["slug"]: a for a in AREA_DATA}
+
+def home_area_cards():
+    return "".join(f'''
+      <a href="areas/{a["slug"]}.html"><b>Electrician {a["name"].replace(" & ", " &amp; ")}</b><span>{a["card"]}</span></a>'''
+        for a in AREA_DATA)
+
+def area_glance(a):
+    """Answer-first summary at the top of each area page: the short, factual
+    block search engines and AI answers quote, and what a phone visitor needs."""
+    n = a["name"].replace(" & ", " &amp; ")
+    if a.get("drive") == "Home base":
+        where = "based right here in Rowsley"
+    elif a.get("drive"):
+        where = f"based in Rowsley, {a['drive'][0].lower() + a['drive'][1:]} from {n}"
+    else:
+        where = f"based in Rowsley, serving {n} and the rest of Melbourne&rsquo;s west"
+    rows = []
+    if a.get("drive"):
+        rows.append(("From our base", a["drive"] if a["drive"] == "Home base" else f"{a['drive']} from Rowsley"))
+    rows += [("Response", "Answered or called back within two business hours, seven days"),
+             ("Hours", "%%HOURS%%"),
+             ("Licensed", "REC 20672 · A Class Licence A44962 · $20M insured"),
+             ("Common jobs", ", ".join(a.get("common", [])))]
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+    return f'''<section class="area-glance">
+  <div class="wrap">
+    <div class="glance-card rv">
+      <div class="glance-answer">
+        <p class="eyebrow">Quick answer</p>
+        <p class="glance-lead"><b>Need an electrician in {n}?</b> Flowsmart Electrical is a licensed electrical contractor {where}. Every quote is free and in writing, and every notifiable job ends with a Certificate of Electrical Safety.</p>
+        <a class="glance-call" href="tel:%%TEL%%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.7 15.7 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.3 0 .7-.2 1l-2.2 2.1Z"/></svg>Call %%PHONE%%</a>
+      </div>
+      <dl class="glance-facts">{dl}</dl>
+    </div>
+  </div>
+</section>'''
+
+def area_nearby(a):
+    links = "".join(f'<a class="chip chip-link" href="{s}.html">Electrician {AREA_BY_SLUG[s]["name"].replace(" & ", " &amp; ")}</a>'
+                    for s in a.get("nearby", []) if s in AREA_BY_SLUG)
+    if not links:
+        return ""
+    return f'''<section class="area-nearby"><div class="wrap"><p class="eyebrow rv">Nearby</p><h2 class="rv">Other areas close to {a["name"].replace(" & ", " &amp; ")}</h2><div class="chips rv">{links}<a class="chip chip-link" href="../areas.html">All service areas</a></div></div></section>'''
+
+
 def area_extras(a):
     """Services, suburbs, reviews and a how-to-choose guide for an area page.
     Links use plain descriptive anchors ("switchboard upgrades in Melton") so
@@ -1218,6 +1396,7 @@ def area_page(a):
 </div>'''
     return f'''{page_hero("Electrician · " + a["name"], a["h1"], a["lede"],
         image=a.get("img", "%%IMG:j_van%%"), alt=a.get("img_alt", "Flowsmart Electrical on the job"))}
+{area_glance(a)}
 <section class="svc-detail">
   <div class="wrap svc-detail-grid">
     <div class="rv">
@@ -1237,6 +1416,7 @@ def area_page(a):
   </div>
 </section>
 {area_extras(a)}
+{area_nearby(a)}
 <section class="faq">
   <div class="wrap-narrow">
     <p class="eyebrow rv">{a["name"]} questions</p>
@@ -1258,17 +1438,17 @@ def page_areas_hub():
     }
     for a in AREA_DATA:
         cards += f'''<a class="post-card rv" href="areas/{a["slug"]}.html">
-  <p class="post-meta">Service area</p>
-  <h2>{a["name"]}</h2>
-  <p>{blurbs[a["slug"]]}</p>
+  <p class="post-meta">{a["drive"] + " from base" if a.get("drive") and a["drive"] != "Home base" else ("Our home base" if a.get("drive") else "Service area")}</p>
+  <h2>{a["name"].replace(" & ", " &amp; ")}</h2>
+  <p>{a.get("blurb") or blurbs[a["slug"]]}</p>
   <span class="text-link">Local page<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
 </a>'''
     return f'''{page_hero("Service areas", "One patch: Melbourne&rsquo;s west",
-    "Based at Rowsley, working from Ballan to the bay. Every area page below is written from real jobs in that suburb — not a template with the name swapped.",
+    "Based in Rowsley, working from Ballan to the bay. Each area page below covers the homes, the common jobs and the questions people in that suburb actually ask.",
     image="%%IMG:j_team%%", alt="Two Flowsmart electricians in front of a newly installed switchboard")}
 <section class="post-list"><div class="wrap post-grid">{cards}</div></section>
 <section class="related"><div class="wrap"><p class="eyebrow">Also covered</p>
-<div class="chips"><span class="chip">Hoppers Crossing</span><span class="chip">Tarneit</span><span class="chip">Truganina</span><span class="chip">Deer Park</span><span class="chip">Ballan</span><span class="chip">Gordon</span><span class="chip">Rockbank</span><span class="chip">Wyndham Vale</span><span class="chip">Altona Meadows</span><span class="chip">Maidstone</span></div>
+<div class="chips"><span class="chip">Hoppers Crossing</span><span class="chip">Tarneit</span><span class="chip">Truganina</span><span class="chip">Deer Park</span><span class="chip">Hopetoun Park</span><span class="chip">Parwan</span><span class="chip">Gordon</span><span class="chip">Myrniong</span><span class="chip">Kurunjang</span><span class="chip">Melton South</span><span class="chip">Wyndham Vale</span><span class="chip">Altona Meadows</span><span class="chip">Maidstone</span></div>
 <p style="margin-top:1rem">Close but not listed? <a href="contact.html">Ask</a> — the answer is usually yes.</p></div></section>
 {cta_band()}'''
 
@@ -1439,5 +1619,5 @@ QUOTE_FAQS = [
     ("Do you charge a call-out fee?",
      "Quotes are free. For diagnostic work \u2014 chasing a fault rather than installing something \u2014 there is a call-out, and you will be told the figure before anyone is dispatched, not after."),
     ("What areas do you cover?",
-     "Melton, Bacchus Marsh, Caroline Springs, Werribee, Point Cook, Sunshine, Braybrook and the rest of Melbourne\u2019s west. Based at Rowsley, five minutes from Bacchus Marsh."),
+     "Bacchus Marsh, Maddingley, Darley, Rowsley, Ballan, Melton, Cobblebank, Caroline Springs, Werribee, Point Cook, Sunshine, Braybrook and the rest of Melbourne\u2019s west. Based in Rowsley, five minutes from Bacchus Marsh."),
 ]
